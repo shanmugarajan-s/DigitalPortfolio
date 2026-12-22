@@ -93,6 +93,20 @@
             font-weight: 800;
             white-space: nowrap;
         }
+        .page-progress {
+            position: absolute;
+            right: 0;
+            bottom: -2px;
+            left: 0;
+            height: 3px;
+            background: var(--line);
+        }
+        .page-progress-fill {
+            width: 20%;
+            height: 100%;
+            background: var(--red);
+            transition: width .3s ease;
+        }
 
         main { height: calc(100dvh - 79px); }
         .screen {
@@ -367,6 +381,16 @@
         .screen-controls button { pointer-events: auto; }
         .screen-controls .next { border-color: var(--red); background: var(--red); color: white; }
         .screen-count { position: fixed; right: 50%; bottom: 28px; transform: translateX(50%); color: var(--muted); font-size: 10px; }
+        .nav-hint {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--muted);
+            font-size: 10px;
+            white-space: nowrap;
+            pointer-events: none;
+        }
 
         .chat-launcher {
             position: fixed;
@@ -444,6 +468,7 @@
             .about-layout { align-content: center; gap: 20px; }
             .screen-controls { right: 14px; bottom: 12px; left: 14px; }
             .screen-count { bottom: 21px; }
+            .nav-hint { display: none; }
             .chat-launcher { right: 14px; bottom: 60px; }
             .chat-panel { right: 14px; bottom: 123px; }
         }
@@ -471,6 +496,9 @@
                 <button id="nav-contact" type="button" data-page-target="contact" aria-selected="false" role="tab" aria-controls="contact">Contact</button>
             </nav>
             <a class="top-contact" href="mailto:shanmugarajans02@gmail.com">Let’s talk ↗</a>
+        </div>
+        <div class="page-progress" role="progressbar" aria-label="Portfolio page progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+            <div class="page-progress-fill"></div>
         </div>
     </header>
 
@@ -615,6 +643,7 @@
         <span class="screen-count" id="screen-count" aria-live="polite">01 / 05</span>
         <button class="next" id="page-next" type="button">Next →</button>
     </div>
+    <span class="nav-hint" aria-hidden="true">Tip: use ← → keys to move between pages</span>
 
     <section class="chat-panel" id="portfolio-chat" aria-label="Portfolio assistant" aria-labelledby="chat-title" hidden>
         <div class="chat-heading"><div><strong id="chat-title">Explore my portfolio</strong><small>Ask about my work and background</small></div><button class="chat-close" id="chat-close" type="button" aria-label="Close assistant">×</button></div>
@@ -641,8 +670,11 @@
                     button.tabIndex = isCurrent ? 0 : -1;
                 }
             });
-                window.scrollTo(0, 0);
+            window.scrollTo(0, 0);
             document.getElementById("screen-count").textContent = `${String(activePage + 1).padStart(2, "0")} / ${String(pageIds.length).padStart(2, "0")}`;
+            const progress = document.querySelector(".page-progress");
+            progress.setAttribute("aria-valuenow", String(activePage + 1));
+            document.querySelector(".page-progress-fill").style.width = `${((activePage + 1) / pageIds.length) * 100}%`;
             document.getElementById("page-prev").disabled = activePage === 0;
             document.getElementById("page-next").disabled = activePage === pageIds.length - 1;
             document.getElementById("page-next").textContent = activePage === pageIds.length - 1 ? "End" : `Next: ${pageNames[activePage + 1]} →`;
@@ -655,10 +687,34 @@
         document.getElementById("page-prev").addEventListener("click", () => showPage(activePage - 1));
         document.getElementById("page-next").addEventListener("click", () => showPage(activePage + 1));
         document.addEventListener("keydown", (event) => {
-            if (event.altKey && event.key === "ArrowRight") showPage(activePage + 1);
-            if (event.altKey && event.key === "ArrowLeft") showPage(activePage - 1);
+            const isTyping = event.target instanceof HTMLElement &&
+                (event.target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName));
+            if (!isTyping && event.key === "ArrowRight") showPage(activePage + 1);
+            if (!isTyping && event.key === "ArrowLeft") showPage(activePage - 1);
+            if (!isTyping && event.key === "Home") showPage(0);
+            if (!isTyping && event.key === "End") showPage(pageIds.length - 1);
             if (event.key === "Escape" && !document.getElementById("portfolio-chat").hidden) setChatOpen(false);
         });
+        let swipeStart = null;
+        document.querySelector("main").addEventListener("touchstart", (event) => {
+            const target = event.target;
+            if (target instanceof Element && target.closest("a, button, input, textarea, select")) {
+                swipeStart = null;
+                return;
+            }
+            const touch = event.changedTouches[0];
+            swipeStart = { x: touch.clientX, y: touch.clientY };
+        }, { passive: true });
+        document.querySelector("main").addEventListener("touchend", (event) => {
+            if (!swipeStart) return;
+            const touch = event.changedTouches[0];
+            const deltaX = touch.clientX - swipeStart.x;
+            const deltaY = touch.clientY - swipeStart.y;
+            if (Math.abs(deltaX) > 70 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+                showPage(activePage + (deltaX < 0 ? 1 : -1));
+            }
+            swipeStart = null;
+        }, { passive: true });
         const startPage = pageIds.indexOf(location.hash.slice(1));
         if (startPage > 0) showPage(startPage);
 
