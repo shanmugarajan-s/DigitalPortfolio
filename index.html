@@ -3,66 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Shanmugarajan S, M.Sc. Data Analytics student specializing in machine learning, NLP and data analysis.">
+    <meta name="description" content="Shanmugarajan S — M.Sc. Data Analytics student, machine learning and data projects.">
+    <meta name="theme-color" content="#b82032">
     <title>Shanmugarajan S | Portfolio</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%2318221d%22/><text x=%2250%22 y=%2264%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22%23d6ef68%22>SS</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2250%22 fill=%22%23b82032%22/><text x=%2250%22 y=%2266%22 text-anchor=%22middle%22 font-size=%2246%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22>S</text></svg>">
     <style>
         :root {
-            --bg: #f4f5ef;
-            --surface: #ffffff;
-            --ink: #18211d;
-            --muted: #68716c;
-            --line: #d8ddd5;
-            --accent: #225c45;
-            --accent-light: #dce8df;
-            --yellow: #d6ef68;
-            --shadow: 0 18px 50px rgba(27, 49, 38, 0.08);
             color-scheme: light;
+            --paper: #fffaf8;
+            --card: #ffffff;
+            --ink: #231719;
+            --muted: #76696a;
+            --line: #eadcda;
+            --red: #b82032;
+            --red-dark: #8f1727;
+            --red-soft: #f8e5e5;
+            --shadow: 0 18px 55px rgba(95, 28, 37, .12);
         }
-        html[data-theme="dark"] {
-            --bg: #111915;
-            --surface: #19231e;
-            --ink: #edf3ee;
-            --muted: #a6b2aa;
-            --line: #35433a;
-            --accent: #a5d9b8;
-            --accent-light: #294236;
-            --yellow: #d6ef68;
-            --shadow: 0 18px 50px rgba(0, 0, 0, 0.24);
-            color-scheme: dark;
-        }
-
         * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        html { min-width: 320px; background: var(--paper); }
         body {
+            min-width: 320px;
+            min-height: 100dvh;
             margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            color: var(--ink);
+            overflow: hidden;
             background:
-                radial-gradient(circle at 92% 8%, rgba(214, 239, 104, 0.24), transparent 18rem),
-                var(--bg);
+                radial-gradient(ellipse at 94% 0, rgba(184, 32, 50, .09), transparent 27rem),
+                var(--paper);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
         }
         a { color: inherit; text-decoration: none; }
+        button { font: inherit; }
         button, a { -webkit-tap-highlight-color: transparent; }
+        .shell { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 
-        .shell {
-            width: min(1120px, calc(100% - 40px));
-            margin-inline: auto;
+        .site-header {
+            position: relative;
+            z-index: 2;
+            border-bottom: 1px solid var(--line);
+            background: rgba(255, 250, 248, .94);
         }
-
-        nav {
-            height: 82px;
+        .topbar {
+            min-height: 78px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid var(--line);
+            gap: 24px;
         }
         .brand {
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: 11px;
+            gap: 10px;
+            flex: 0 0 auto;
+            font-size: 14px;
             font-weight: 800;
-            letter-spacing: -0.02em;
+            letter-spacing: -.02em;
         }
         .brand-mark {
             width: 38px;
@@ -70,775 +66,636 @@
             display: grid;
             place-items: center;
             border-radius: 50%;
-            background: var(--ink);
-            color: var(--yellow);
-            font-family: "Courier New", monospace;
-            font-size: 13px;
+            background: var(--red);
+            color: #fff;
+            font-size: 16px;
         }
-        .nav-links { display: flex; align-items: center; gap: 28px; }
-        .nav-links a {
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--muted);
-            transition: color .2s ease;
-        }
-        .nav-links a:hover { color: var(--accent); }
-        .nav-links .github-link {
-            padding: 11px 16px;
-            border: 1px solid var(--ink);
+        .page-nav { display: flex; align-items: center; gap: 5px; }
+        .page-nav button {
+            padding: 10px 13px;
+            border: 0;
             border-radius: 999px;
-            color: var(--ink);
-        }
-        .theme-toggle {
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--line);
-            border-radius: 50%;
             background: transparent;
-            color: var(--ink);
-            font-size: 17px;
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
+            transition: color .2s, background .2s;
+        }
+        .page-nav button:hover { color: var(--red); }
+        .page-nav button[aria-selected="true"] { background: var(--red); color: white; }
+        .top-contact {
+            padding: 10px 15px;
+            border: 1px solid var(--red);
+            border-radius: 999px;
+            color: var(--red-dark);
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
         }
 
-        .hero {
-            min-height: 590px;
-            display: grid;
+        main { height: calc(100dvh - 79px); }
+        .screen {
+            width: min(1120px, calc(100% - 48px));
+            height: 100%;
+            margin-inline: auto;
+            padding: 30px 0;
+            display: none;
+            overflow: hidden;
+            animation: arrive .24s ease both;
+        }
+        .screen.active { display: flex; flex-direction: column; }
+        @keyframes arrive {
+            from { opacity: 0; transform: translateY(7px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .home-screen.active { display: grid; }
+        .home-screen {
             grid-template-columns: 1.25fr .75fr;
             align-items: center;
-            gap: 40px;
-            padding: 78px 0 68px;
+            gap: 60px;
+            height: 100%;
         }
         .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            margin-bottom: 18px;
-            color: var(--accent);
-            font-family: "DM Mono", monospace;
+            margin: 0 0 17px;
+            color: var(--red);
             font-size: 12px;
-            font-weight: 500;
+            font-weight: 800;
+            letter-spacing: .14em;
             text-transform: uppercase;
-            letter-spacing: .12em;
-        }
-        .eyebrow::before {
-            content: "";
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--accent);
-            box-shadow: 0 0 0 5px var(--accent-light);
         }
         h1 {
-            max-width: 760px;
+            max-width: 700px;
             margin: 0;
-            font-size: clamp(52px, 7vw, 88px);
-            line-height: .96;
+            font-size: clamp(52px, 7vw, 86px);
+            line-height: .98;
             letter-spacing: -.065em;
         }
-        h1 em {
-            color: var(--accent);
-            font-style: normal;
-        }
-        .hero-copy {
-            max-width: 620px;
-            margin: 28px 0 34px;
+        h1 span { color: var(--red); }
+        .intro {
+            max-width: 570px;
+            margin: 22px 0 28px;
             color: var(--muted);
             font-size: 18px;
-            line-height: 1.75;
+            line-height: 1.7;
         }
-        .actions { display: flex; gap: 12px; }
+        .actions { display: flex; flex-wrap: wrap; gap: 11px; }
         .button {
+            min-height: 47px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 50px;
-            padding: 0 20px;
-            border: 1px solid var(--ink);
+            gap: 8px;
+            padding: 0 18px;
+            border: 1px solid var(--red);
             border-radius: 999px;
-            font-size: 14px;
+            color: var(--red-dark);
+            font-size: 13px;
             font-weight: 800;
-            transition: transform .2s ease, background .2s ease;
+            transition: transform .2s, background .2s;
         }
         .button:hover { transform: translateY(-2px); }
-        .button.primary { background: var(--ink); color: white; }
-        .button.secondary { background: transparent; }
-
+        .button.primary { background: var(--red); color: #fff; }
+        .button.primary:hover { background: var(--red-dark); }
         .portrait-wrap {
             position: relative;
-            width: 320px;
-            max-width: 100%;
-            margin-inline: auto;
-        }
-        .portrait-wrap::before {
-            content: "";
-            position: absolute;
-            z-index: -1;
-            width: 76%;
-            aspect-ratio: 1;
-            right: -28px;
-            bottom: -26px;
-            border-radius: 50%;
-            background: var(--yellow);
+            width: min(320px, 100%);
+            justify-self: center;
         }
         .portrait {
+            position: relative;
+            z-index: 1;
             width: 100%;
-            aspect-ratio: 4 / 5;
+            aspect-ratio: 1;
             display: block;
+            border: 7px solid #fff;
+            border-radius: 50%;
+            background: var(--red-soft);
             object-fit: cover;
-            border: 1px solid var(--line);
-            border-radius: 160px 160px 24px 24px;
-            background: var(--accent-light);
             box-shadow: var(--shadow);
         }
-        .portrait-tag {
+        .portrait-ring {
             position: absolute;
-            left: -30px;
-            bottom: 42px;
-            padding: 12px 15px;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            background: rgba(255, 255, 255, .94);
-            font-family: "DM Mono", monospace;
-            font-size: 11px;
-            box-shadow: var(--shadow);
+            inset: -16px -20px 12px 20px;
+            border: 2px solid var(--red);
+            border-radius: 50%;
+        }
+        .portrait-caption {
+            position: relative;
+            z-index: 1;
+            margin: 20px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
         }
 
-        section { padding: 82px 0; border-top: 1px solid var(--line); }
-        .section-heading {
+        .screen-heading {
             display: flex;
             align-items: end;
             justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 34px;
+            gap: 20px;
+            margin-bottom: 20px;
         }
-        .section-heading h2 {
+        .screen-heading h2 {
             margin: 0;
-            font-size: clamp(38px, 5vw, 58px);
+            font-size: clamp(34px, 5vw, 54px);
+            letter-spacing: -.055em;
             line-height: 1;
-            letter-spacing: -.05em;
         }
-        .section-heading p {
-            max-width: 410px;
-            margin: 0 0 4px;
+        .screen-heading p {
+            max-width: 430px;
+            margin: 0;
             color: var(--muted);
-            line-height: 1.7;
+            font-size: 14px;
+            line-height: 1.55;
         }
-        .project-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-            margin: -10px 0 24px;
-        }
+        .project-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
         .filter-button {
-            padding: 9px 14px;
+            padding: 8px 12px;
             border: 1px solid var(--line);
             border-radius: 999px;
-            background: transparent;
+            background: var(--card);
             color: var(--muted);
-            font: inherit;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
             cursor: pointer;
-            transition: background .2s ease, color .2s ease, border-color .2s ease;
         }
-        .filter-button:hover, .filter-button[aria-pressed="true"] {
-            border-color: var(--ink);
-            background: var(--ink);
-            color: var(--bg);
+        .filter-button[aria-pressed="true"], .filter-button:hover {
+            border-color: var(--red);
+            background: var(--red);
+            color: #fff;
         }
-        .project-count {
-            margin: 0 0 14px;
-            color: var(--muted);
-            font-family: "Courier New", monospace;
-            font-size: 11px;
-        }
-
         .project-grid {
+            min-height: 0;
+            flex: 1;
             display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            gap: 14px;
         }
         .project-card {
-            grid-column: span 6;
-            min-height: 310px;
+            min-height: 0;
             display: flex;
             flex-direction: column;
-            padding: 28px;
+            padding: 20px;
+            overflow: hidden;
             border: 1px solid var(--line);
-            border-radius: 18px;
-            background: rgba(255, 255, 255, .72);
-            background: color-mix(in srgb, var(--surface) 78%, transparent);
-            transition: transform .25s ease, box-shadow .25s ease;
+            border-radius: 16px;
+            background: var(--card);
+            box-shadow: 0 5px 20px rgba(95, 28, 37, .035);
+            transition: transform .2s, border-color .2s, box-shadow .2s;
         }
-        .project-card.featured {
-            grid-column: span 12;
-            min-height: 260px;
-            background: #18211d;
-            color: white;
-        }
+        .project-card:hover { transform: translateY(-3px); border-color: #d5989e; box-shadow: var(--shadow); }
         .project-card[hidden] { display: none; }
-        .project-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px solid var(--line);
-        }
-        .project-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 800;
-        }
-        .project-links a:hover { text-decoration: underline; }
-        .featured .project-links { border-color: #526158; }
-        .featured .project-links a { color: var(--yellow); }
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow);
-        }
-        .project-card.featured:hover { box-shadow: 0 20px 60px rgba(24, 33, 29, .18); }
-        .project-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            gap: 20px;
-        }
-        .project-number {
-            color: var(--accent);
-            font-family: "DM Mono", monospace;
-            font-size: 12px;
-        }
-        .featured .project-number { color: var(--yellow); }
-        .project-arrow {
-            width: 38px;
-            height: 38px;
-            display: grid;
-            place-items: center;
-            border: 1px solid var(--line);
-            border-radius: 50%;
-            font-size: 18px;
-            transition: transform .2s ease;
-        }
-        .project-card:hover .project-arrow { transform: translate(3px, -3px); }
-        .featured .project-arrow { border-color: #526158; }
-        .project-card h3 {
-            max-width: 780px;
-            margin: 38px 0 12px;
-            font-size: 25px;
-            line-height: 1.2;
-            letter-spacing: -.025em;
-        }
-        .featured h3 { margin-top: 30px; font-size: 34px; }
-        .project-card p {
-            max-width: 730px;
-            margin: 0;
-            color: var(--muted);
-            line-height: 1.65;
-        }
-        .featured p { color: #bcc8c1; }
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: auto;
-            padding-top: 24px;
-        }
+        .project-top { display: flex; justify-content: space-between; gap: 12px; }
+        .project-number { color: var(--red); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+        .project-arrow { color: var(--red); font-size: 17px; }
+        .project-card h3 { margin: 16px 0 8px; font-size: 19px; line-height: 1.2; letter-spacing: -.025em; }
+        .project-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 12px; }
         .tag {
-            padding: 7px 10px;
+            padding: 5px 8px;
+            border-radius: 999px;
+            background: var(--red-soft);
+            color: var(--red-dark);
+            font-size: 9px;
+            font-weight: 700;
+        }
+        .project-links { display: flex; gap: 14px; margin-top: 12px; }
+        .project-links a { color: var(--red-dark); font-size: 11px; font-weight: 800; }
+        .project-links a:hover { text-decoration: underline; }
+        .work-controls {
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 10px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+        .work-controls button, .screen-controls button {
+            min-height: 34px;
+            padding: 0 13px;
             border: 1px solid var(--line);
             border-radius: 999px;
-            color: var(--muted);
-            font-family: "DM Mono", monospace;
-            font-size: 10px;
-            text-transform: uppercase;
-        }
-        .featured .tag { border-color: #526158; color: #d7dfda; }
-
-        .skills-layout {
-            display: grid;
-            grid-template-columns: .8fr 1.2fr;
-            gap: 70px;
-        }
-        .skills-layout h2 {
-            margin: 0;
-            font-size: clamp(38px, 5vw, 58px);
-            line-height: 1;
-            letter-spacing: -.05em;
-        }
-        .skill-list { border-top: 1px solid var(--line); }
-        .skill-row {
-            display: grid;
-            grid-template-columns: 42px 1fr;
-            align-items: center;
-            min-height: 68px;
-            border-bottom: 1px solid var(--line);
-        }
-        .skill-row span:first-child {
-            color: var(--accent);
-            font-family: "DM Mono", monospace;
+            background: var(--card);
+            color: var(--red-dark);
             font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
         }
-        .skill-row strong { font-size: 17px; }
+        .work-controls button:disabled, .screen-controls button:disabled { opacity: .45; cursor: default; }
 
-        .about-layout {
+        .info-grid {
+            min-height: 0;
+            flex: 1;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 70px;
+            gap: 18px;
         }
-        .about-layout h2 {
-            margin: 0;
-            font-size: clamp(38px, 5vw, 58px);
-            line-height: 1;
-            letter-spacing: -.05em;
+        .info-card {
+            padding: 24px;
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            background: var(--card);
         }
-        .about-copy {
-            color: var(--muted);
-            font-size: 18px;
-            line-height: 1.8;
+        .info-card h3 { margin: 0 0 20px; color: var(--red-dark); font-size: 17px; }
+        .timeline-item { padding: 0 0 18px 15px; border-left: 2px solid var(--red-soft); }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-item strong { display: block; font-size: 14px; line-height: 1.4; }
+        .timeline-item p { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+        .skill-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-cloud span { padding: 9px 11px; border-radius: 9px; background: var(--red-soft); color: var(--red-dark); font-size: 12px; font-weight: 700; }
+        .soft-skills { margin: 19px 0 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+        .about-layout {
+            min-height: 0;
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 42px;
         }
-        .about-copy p { margin: 0 0 18px; }
+        .about-copy { color: var(--muted); font-size: 16px; line-height: 1.75; }
+        .about-copy p { margin: 0 0 15px; }
+        .about-copy strong { color: var(--ink); }
+        .cert-card {
+            padding: 26px;
+            border-radius: 17px;
+            background: var(--red);
+            color: #fff;
+        }
+        .cert-card span { display: block; margin-bottom: 14px; color: #ffe0e2; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+        .cert-card strong { font-size: 22px; line-height: 1.25; }
+        .cert-card p { margin: 9px 0 0; color: #ffe0e2; font-size: 13px; }
 
-        footer {
-            padding: 54px 0 36px;
-            border-top: 1px solid var(--line);
+        .contact-screen { justify-content: center; }
+        .contact-card {
+            width: min(800px, 100%);
+            margin: auto;
+            padding: clamp(24px, 6vw, 56px);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: var(--card);
+            box-shadow: var(--shadow);
         }
-        .footer-main {
+        .contact-card h2 { margin: 0; font-size: clamp(40px, 7vw, 68px); line-height: 1; letter-spacing: -.06em; }
+        .contact-card > p { margin: 17px 0 24px; color: var(--muted); line-height: 1.6; }
+        .contact-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .contact-links a {
+            padding: 14px 16px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            color: var(--red-dark);
+            font-size: 13px;
+            font-weight: 800;
+        }
+        .contact-links a:hover { border-color: var(--red); background: var(--red-soft); }
+        .contact-links small { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; font-weight: 600; }
+
+        .screen-controls {
+            position: fixed;
+            right: max(24px, calc((100vw - 1120px) / 2));
+            bottom: 18px;
+            left: max(24px, calc((100vw - 1120px) / 2));
+            z-index: 3;
             display: flex;
-            align-items: end;
             justify-content: space-between;
-            gap: 30px;
+            pointer-events: none;
         }
-        .footer-main h2 {
-            max-width: 700px;
-            margin: 0;
-            font-size: clamp(42px, 6vw, 68px);
-            line-height: 1;
-            letter-spacing: -.055em;
-        }
-        .footer-bottom {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 50px;
-            color: var(--muted);
-            font-family: "DM Mono", monospace;
-            font-size: 11px;
-        }
+        .screen-controls button { pointer-events: auto; }
+        .screen-controls .next { border-color: var(--red); background: var(--red); color: white; }
+        .screen-count { position: fixed; right: 50%; bottom: 28px; transform: translateX(50%); color: var(--muted); font-size: 10px; }
+
         .chat-launcher {
             position: fixed;
-            z-index: 20;
+            z-index: 8;
             right: 24px;
-            bottom: 24px;
-            width: 58px;
-            height: 58px;
+            bottom: 68px;
+            width: 54px;
+            height: 54px;
             border: 0;
             border-radius: 50%;
-            background: var(--ink);
-            color: var(--bg);
+            background: var(--red);
+            color: white;
             box-shadow: var(--shadow);
-            font-size: 22px;
+            font-size: 21px;
             cursor: pointer;
         }
         .chat-panel {
             position: fixed;
-            z-index: 19;
+            z-index: 7;
             right: 24px;
-            bottom: 94px;
-            width: min(360px, calc(100vw - 32px));
-            max-height: min(520px, calc(100vh - 130px));
+            bottom: 132px;
+            width: min(350px, calc(100vw - 32px));
+            max-height: min(480px, calc(100dvh - 155px));
             display: none;
             flex-direction: column;
             overflow: hidden;
             border: 1px solid var(--line);
-            border-radius: 18px;
-            background: var(--surface);
-            color: var(--ink);
+            border-radius: 17px;
+            background: var(--card);
             box-shadow: var(--shadow);
         }
         .chat-panel[data-open="true"] { display: flex; }
-        .chat-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 18px;
-            border-bottom: 1px solid var(--line);
-        }
-        .chat-header strong { font-size: 14px; }
-        .chat-header span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
-        .chat-close {
-            width: 32px;
-            height: 32px;
-            border: 1px solid var(--line);
-            border-radius: 50%;
-            background: transparent;
-            color: var(--ink);
-            font-size: 17px;
-            cursor: pointer;
-        }
-        .chat-messages {
-            min-height: 150px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding: 16px;
-        }
-        .chat-message {
-            max-width: 88%;
-            padding: 10px 12px;
-            border-radius: 12px;
-            background: var(--bg);
-            color: var(--ink);
-            font-size: 13px;
-            line-height: 1.55;
-        }
-        .chat-message.user {
-            align-self: flex-end;
-            background: var(--accent-light);
-        }
-        .chat-suggestions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            padding: 0 16px 12px;
-        }
-        .chat-suggestions button {
-            padding: 7px 9px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: transparent;
-            color: var(--muted);
-            font: inherit;
-            font-size: 11px;
-            cursor: pointer;
-        }
-        .chat-form {
-            display: flex;
-            gap: 8px;
-            padding: 12px;
-            border-top: 1px solid var(--line);
-        }
-        .chat-form input {
-            min-width: 0;
-            flex: 1;
-            padding: 10px 12px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            outline-color: var(--accent);
-            background: var(--bg);
-            color: var(--ink);
-            font: inherit;
-            font-size: 13px;
-        }
-        .chat-form button {
-            padding: 0 14px;
-            border: 0;
-            border-radius: 999px;
-            background: var(--ink);
-            color: var(--bg);
-            font: inherit;
-            font-size: 12px;
-            font-weight: 800;
-            cursor: pointer;
-        }
+        .chat-heading { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+        .chat-heading strong { font-size: 13px; }
+        .chat-heading small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+        .chat-close { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
+        .chat-messages { min-height: 125px; display: flex; flex-direction: column; gap: 9px; overflow: auto; padding: 14px; }
+        .chat-message { max-width: 90%; align-self: flex-start; padding: 9px 11px; border-radius: 11px; background: var(--paper); font-size: 12px; line-height: 1.5; }
+        .chat-message.user { align-self: flex-end; background: var(--red-soft); }
+        .chat-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+        .chat-suggestions button { padding: 6px 9px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--red-dark); font-size: 10px; cursor: pointer; }
+        .chat-form { display: flex; gap: 7px; padding: 10px; border-top: 1px solid var(--line); }
+        .chat-form input { min-width: 0; flex: 1; padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; outline-color: var(--red); background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; }
+        .chat-form button { padding: 0 13px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-        @media (max-width: 800px) {
-            .shell { width: min(100% - 28px, 1120px); }
-            nav { height: 70px; }
-            .nav-links a:not(.github-link) { display: none; }
-            .nav-links a[href="#projects"], .nav-links a[href="#about"] { display: inline; }
-            .hero {
-                grid-template-columns: 1fr;
-                padding: 52px 0 70px;
-            }
-            .portrait-wrap { width: 240px; margin-top: 12px; }
-            .portrait-tag { left: -12px; }
-            h1 { font-size: clamp(48px, 15vw, 68px); }
-            .section-heading, .footer-main { align-items: start; flex-direction: column; }
-            section { padding: 64px 0; }
-            .project-card, .project-card.featured { grid-column: span 12; }
-            .featured h3 { font-size: 28px; }
-            .skills-layout, .about-layout {
-                grid-template-columns: 1fr;
-                gap: 34px;
-            }
+        @media (max-width: 760px) {
+            body { overflow: auto; }
+            .shell, .screen { width: min(100% - 28px, 1120px); }
+            .topbar { min-height: 66px; flex-wrap: wrap; gap: 4px 12px; padding: 10px 0; }
+            .brand { font-size: 12px; }
+            .brand-mark { width: 32px; height: 32px; }
+            .page-nav { order: 3; width: 100%; justify-content: space-between; }
+            .page-nav button { padding: 8px 10px; font-size: 11px; }
+            .top-contact { padding: 8px 11px; font-size: 11px; }
+            main { height: auto; min-height: calc(100dvh - 110px); }
+            .screen { min-height: calc(100dvh - 110px); height: auto; padding: 28px 0 64px; overflow: visible; }
+            .home-screen.active { display: grid; }
+            .home-screen { grid-template-columns: 1fr; gap: 27px; text-align: center; }
+            .home-copy { display: flex; flex-direction: column; align-items: center; }
+            h1 { font-size: clamp(47px, 13vw, 68px); }
+            .intro { margin: 16px 0 20px; font-size: 16px; }
+            .actions { justify-content: center; }
+            .portrait-wrap { width: 190px; }
+            .portrait-caption { margin-top: 12px; }
+            .screen-heading { align-items: start; flex-direction: column; gap: 10px; }
+            .project-grid { flex: none; grid-template-columns: 1fr; grid-template-rows: auto; }
+            .project-card { min-height: 210px; }
+            .info-grid, .about-layout { grid-template-columns: 1fr; }
+            .info-grid { gap: 10px; }
+            .info-card { padding: 16px; overflow: visible; }
+            .info-card h3 { margin-bottom: 13px; }
+            .timeline-item { padding-bottom: 12px; }
+            .cert-heading { margin-top: 14px !important; }
+            #skills .screen-heading { margin-bottom: 12px; }
+            .about-layout { align-content: center; gap: 20px; }
+            .screen-controls { right: 14px; bottom: 12px; left: 14px; }
+            .screen-count { bottom: 21px; }
+            .chat-launcher { right: 14px; bottom: 60px; }
+            .chat-panel { right: 14px; bottom: 123px; }
         }
-
-        @media (max-width: 480px) {
-            .nav-links { gap: 8px; }
-            .nav-links .github-link { padding: 9px 12px; }
-            .brand-name { display: none; }
-            .actions { flex-direction: column; }
-            .button { width: 100%; }
-            .footer-bottom { flex-direction: column; gap: 12px; }
+        @media (max-width: 390px) {
+            .brand-name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .page-nav button { padding-inline: 7px; }
+            .contact-links { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
         }
     </style>
 </head>
 <body>
-    <header class="shell">
-        <nav aria-label="Main navigation">
-            <a class="brand" href="#" aria-label="Home">
-                <span class="brand-mark">SS</span>
-                <span class="brand-name">Shanmugarajan S</span>
+    <header class="site-header">
+        <div class="shell topbar">
+            <a class="brand" href="#home" data-page-target="home" aria-label="Go to introduction">
+                <span class="brand-mark">S</span><span class="brand-name">Shanmugarajan S</span>
             </a>
-            <div class="nav-links">
-                <a href="#projects">Work</a>
-                <a href="#skills">Skills</a>
-                <a href="#about">About</a>
-                <a href="resume.png" target="_blank" rel="noopener">Resume</a>
-                <a class="github-link" href="https://github.com/shanmugarajan-s" target="_blank" rel="noopener">GitHub ↗</a>
-                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">◐</button>
-            </div>
-        </nav>
-
-        <div class="hero">
-            <div>
-                <div class="eyebrow">M.Sc. · Data Analytics</div>
-                <h1>I build with <em>data.</em></h1>
-                <p class="hero-copy">I’m Shanmugarajan S, a Data Analytics student at Bharathiar University with hands-on experience in machine learning, NLP and deep learning.</p>
-                <div class="actions">
-                    <a class="button primary" href="#projects">Explore my work</a>
-                    <a class="button secondary" href="mailto:shanmugarajans02@gmail.com">Contact me</a>
-                </div>
-            </div>
-            <div class="portrait-wrap">
-                <img class="portrait" src="profile-avatar.png" alt="Shanmugarajan S">
-                <div class="portrait-tag">Coimbatore, India</div>
-            </div>
+            <nav class="page-nav" aria-label="Portfolio pages" role="tablist">
+                <button id="nav-home" type="button" data-page-target="home" aria-selected="true" role="tab" aria-controls="home">Intro</button>
+                <button id="nav-projects" type="button" data-page-target="projects" aria-selected="false" role="tab" aria-controls="projects">Projects</button>
+                <button id="nav-skills" type="button" data-page-target="skills" aria-selected="false" role="tab" aria-controls="skills">Skills</button>
+                <button id="nav-about" type="button" data-page-target="about" aria-selected="false" role="tab" aria-controls="about">About</button>
+                <button id="nav-contact" type="button" data-page-target="contact" aria-selected="false" role="tab" aria-controls="contact">Contact</button>
+            </nav>
+            <a class="top-contact" href="mailto:shanmugarajans02@gmail.com">Let’s talk ↗</a>
         </div>
     </header>
 
     <main>
-        <section id="projects">
-            <div class="shell">
-                <div class="section-heading">
-                    <h2>Selected work</h2>
-                    <p>Projects from my repositories across forecasting, anomaly detection, NLP and data applications.</p>
-                </div>
-                <div class="project-filters" role="group" aria-label="Filter projects">
-                    <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All projects</button>
-                    <button class="filter-button" type="button" data-filter="ml" aria-pressed="false">ML & forecasting</button>
-                    <button class="filter-button" type="button" data-filter="nlp" aria-pressed="false">NLP & assistants</button>
-                    <button class="filter-button" type="button" data-filter="analytics" aria-pressed="false">Analytics & apps</button>
-                </div>
-                <p class="project-count" id="project-count" aria-live="polite">Showing 7 projects</p>
+    <section class="screen home-screen active" id="home" role="tabpanel" aria-labelledby="nav-home">
+        <div class="home-copy">
+            <p class="eyebrow">M.Sc. Data Analytics · Coimbatore, India</p>
+            <h1>Hello, I’m<br>Shanmugarajan<span>.</span></h1>
+            <p class="intro">I’m a data analytics student who enjoys building useful things with machine learning, NLP and data.</p>
+            <div class="actions">
+                <button class="button primary" type="button" data-page-target="projects">Explore my work <span aria-hidden="true">→</span></button>
+                <a class="button" href="resume.png" target="_blank" rel="noopener">View my resume ↗</a>
+            </div>
+        </div>
+        <div class="portrait-wrap">
+            <span class="portrait-ring" aria-hidden="true"></span>
+            <img class="portrait" src="profile-avatar.png" alt="Shanmugarajan S’s GitHub profile avatar">
+            <p class="portrait-caption">Photo shown is the current image on my GitHub profile.</p>
+        </div>
+    </section>
 
-                <div class="project-grid">
-                    <article class="project-card featured" data-category="ml">
-                        <div class="project-top">
-                            <span class="project-number">01 / RESEARCH</span>
-                            <span class="project-arrow">↗</span>
-                        </div>
-                        <h3>Spatiotemporal Urban Mobility Transformer</h3>
-                        <p>Built a Transformer model that predicts short-term traffic flow across 170 freeway sensors in the PeMS08 dataset.</p>
-                        <div class="tags">
-                            <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Transformers</span><span class="tag">Forecasting</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/shanmugarajan-s/TRANSFORMER-BASED-SPATIOTEMPORAL-FORECASTING-FOR-LARGE-SCALE-URBAN-MOBILITY-NETWORKS" target="_blank" rel="noopener">Source code ↗</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card" data-category="ml">
-                        <div class="project-top">
-                            <span class="project-number">02 / AI</span>
-                            <span class="project-arrow">↗</span>
-                        </div>
-                        <h3>SkyGuard AI</h3>
-                        <p>AI/ML-based intelligent anomaly detection system for automatic weather stations.</p>
-                        <div class="tags">
-                            <span class="tag">Python</span><span class="tag">ML</span><span class="tag">JavaScript</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/shanmugarajan-s/SkyGuard-AI" target="_blank" rel="noopener">Source code ↗</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card" data-category="nlp">
-                        <div class="project-top">
-                            <span class="project-number">03 / NLP</span>
-                            <span class="project-arrow">↗</span>
-                        </div>
-                        <h3>RailAssist</h3>
-                        <p>A railway complaint management prototype with ML category prediction, priority routing and knowledge-grounded assistance.</p>
-                        <div class="tags">
-                            <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">NLP</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://shanmugarajan-s.github.io/RailAssist/" target="_blank" rel="noopener">Live project ↗</a>
-                            <a href="https://github.com/shanmugarajan-s/RailAssist" target="_blank" rel="noopener">Source code ↗</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card" data-category="ml">
-                        <div class="project-top">
-                            <span class="project-number">04 / DATA</span>
-                            <span class="project-arrow">↗</span>
-                        </div>
-                        <h3>Potato Price Prediction</h3>
-                        <p>Machine-learning price forecasting using time-series features, weather variables and an interactive RAG-style dashboard.</p>
-                        <div class="tags">
-                            <span class="tag">Python</span><span class="tag">Random Forest</span><span class="tag">RAG</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/shanmugarajan-s/Potato-price-" target="_blank" rel="noopener">Source code ↗</a>
-                        </div>
-                    </article>
-
-                    <article class="project-card" data-category="analytics">
-                        <div class="project-top">
-                            <span class="project-number">05 / ANALYTICS</span>
-                            <span class="project-arrow">↗</span>
-                        </div>
-                        <h3>Business Review Analyzer</h3>
-                        <p>A Streamlit application that converts customer reviews into business insights using sentiment analysis and AI-generated recommendations.</p>
-                        <div class="tags">
-                            <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Anthropic API</span><span class="tag">RAG</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/shanmugarajan-s/business-review-analyzer" target="_blank" rel="noopener">Source code ↗</a>
-                        </div>
-                    </article>
-                    <article class="project-card" data-category="analytics">
-                        <div class="project-top">
-                            <span class="project-number">06 / DATA APPS</span>
-                            <span class="project-arrow">↗</span>
-                        </div>
-                        <h3>World GDP Dashboard</h3>
-                        <p>A Streamlit dashboard for exploring GDP data across countries around the world.</p>
-                        <div class="tags">
-                            <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Data visualization</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/shanmugarajan-s/gdp-dashboard" target="_blank" rel="noopener">Source code ↗</a>
-                        </div>
-                    </article>
-                    <article class="project-card" data-category="nlp">
-                        <div class="project-top">
-                            <span class="project-number">07 / CHATBOT</span>
-                            <span class="project-arrow" aria-hidden="true">↗</span>
-                        </div>
-                        <h3>College Enquiry Chatbot</h3>
-                        <p>A conversational assistant that helps answer common college enquiry questions.</p>
-                        <div class="tags">
-                            <span class="tag">Python</span><span class="tag">HTML</span><span class="tag">NLP</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://shanmugarajan-s.github.io/college-enquiry-chatbot/" target="_blank" rel="noopener">Live project ↗</a>
-                            <a href="https://github.com/shanmugarajan-s/college-enquiry-chatbot" target="_blank" rel="noopener">Source code ↗</a>
-                        </div>
-                    </article>
-                </div>
+        <section class="screen" id="projects" role="tabpanel" aria-labelledby="nav-projects">
+            <div class="screen-heading">
+                <div><p class="eyebrow">Selected work</p><h2 id="projects-title">Projects</h2></div>
+                <p>Browse a project, then choose its live demo where available or open the source code.</p>
+            </div>
+            <div class="project-filters" role="group" aria-label="Filter projects">
+                <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-button" type="button" data-filter="ml" aria-pressed="false">ML & forecasting</button>
+                <button class="filter-button" type="button" data-filter="nlp" aria-pressed="false">NLP</button>
+                <button class="filter-button" type="button" data-filter="analytics" aria-pressed="false">Analytics</button>
+            </div>
+            <div class="work-controls">
+                <span id="project-status" aria-live="polite">Showing projects 1–4 of 7</span>
+                <div><button id="projects-prev" type="button" disabled>← Previous</button> <button id="projects-next" type="button">More projects →</button></div>
+            </div>
+            <div class="project-grid" id="project-grid">
+                <article class="project-card" data-category="ml">
+                    <div class="project-top"><span class="project-number">01 · Research</span><span class="project-arrow">↗</span></div>
+                    <h3>Spatiotemporal Urban Mobility Transformer</h3>
+                    <p>Transformer-based short-term traffic forecasting across 170 freeway sensors using the PeMS08 dataset.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Transformers</span></div>
+                    <div class="project-links"><a href="https://github.com/shanmugarajan-s/TRANSFORMER-BASED-SPATIOTEMPORAL-FORECASTING-FOR-LARGE-SCALE-URBAN-MOBILITY-NETWORKS" target="_blank" rel="noopener">Source code ↗</a></div>
+                </article>
+                <article class="project-card" data-category="ml">
+                    <div class="project-top"><span class="project-number">02 · AI</span><span class="project-arrow">↗</span></div>
+                    <h3>SkyGuard AI</h3>
+                    <p>Intelligent anomaly detection for automatic weather stations.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">Machine learning</span></div>
+                    <div class="project-links"><a href="https://github.com/shanmugarajan-s/SkyGuard-AI" target="_blank" rel="noopener">Source code ↗</a></div>
+                </article>
+                <article class="project-card" data-category="nlp">
+                    <div class="project-top"><span class="project-number">03 · NLP</span><span class="project-arrow">↗</span></div>
+                    <h3>RailAssist</h3>
+                    <p>Railway complaint management with category prediction, priority routing and passenger assistance.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Streamlit</span></div>
+                    <div class="project-links"><a href="https://shanmugarajan-s.github.io/RailAssist/" target="_blank" rel="noopener">Live project ↗</a><a href="https://github.com/shanmugarajan-s/RailAssist" target="_blank" rel="noopener">Source ↗</a></div>
+                </article>
+                <article class="project-card" data-category="ml">
+                    <div class="project-top"><span class="project-number">04 · Forecasting</span><span class="project-arrow">↗</span></div>
+                    <h3>Potato Price Prediction</h3>
+                    <p>Market price forecasting using time-series, seasonal and weather features.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">Random Forest</span></div>
+                    <div class="project-links"><a href="https://github.com/shanmugarajan-s/Potato-price-" target="_blank" rel="noopener">Source code ↗</a></div>
+                </article>
+                <article class="project-card" data-category="analytics">
+                    <div class="project-top"><span class="project-number">05 · Analytics</span><span class="project-arrow">↗</span></div>
+                    <h3>Business Review Analyzer</h3>
+                    <p>Streamlit app that turns customer reviews into sentiment insights and recommendations.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">AI</span></div>
+                    <div class="project-links"><a href="https://github.com/shanmugarajan-s/business-review-analyzer" target="_blank" rel="noopener">Source code ↗</a></div>
+                </article>
+                <article class="project-card" data-category="analytics">
+                    <div class="project-top"><span class="project-number">06 · Data apps</span><span class="project-arrow">↗</span></div>
+                    <h3>World GDP Dashboard</h3>
+                    <p>Streamlit dashboard for exploring GDP data from countries around the world.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span></div>
+                    <div class="project-links"><a href="https://gdp-dashboard-template.streamlit.app/" target="_blank" rel="noopener">Live dashboard ↗</a><a href="https://github.com/shanmugarajan-s/gdp-dashboard" target="_blank" rel="noopener">Source ↗</a></div>
+                </article>
+                <article class="project-card" data-category="nlp">
+                    <div class="project-top"><span class="project-number">07 · Chatbot</span><span class="project-arrow">↗</span></div>
+                    <h3>College Enquiry Chatbot</h3>
+                    <p>Conversational assistant for answering common college enquiry questions.</p>
+                    <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span></div>
+                    <div class="project-links"><a href="https://shanmugarajan-s.github.io/college-enquiry-chatbot/" target="_blank" rel="noopener">Live project ↗</a><a href="https://github.com/shanmugarajan-s/college-enquiry-chatbot" target="_blank" rel="noopener">Source ↗</a></div>
+                </article>
             </div>
         </section>
 
-        <section id="skills">
-            <div class="shell skills-layout">
-                <h2>Skills &<br>toolkit</h2>
-                <div class="skill-list">
-                    <div class="skill-row"><span>01</span><strong>Python, SQL & data analysis</strong></div>
-                    <div class="skill-row"><span>02</span><strong>Machine learning & forecasting</strong></div>
-                    <div class="skill-row"><span>03</span><strong>PyTorch, NLP & deep learning</strong></div>
-                    <div class="skill-row"><span>04</span><strong>Streamlit, Power BI & Microsoft Excel</strong></div>
-                    <div class="skill-row"><span>05</span><strong>Pandas, Scikit-learn & data visualization</strong></div>
-                    <div class="skill-row"><span>06</span><strong>Teamwork, problem-solving & adaptability</strong></div>
-                </div>
+        <section class="screen" id="skills" role="tabpanel" aria-labelledby="nav-skills">
+            <div class="screen-heading"><div><p class="eyebrow">What I work with</p><h2 id="skills-title">Skills & education</h2></div></div>
+            <div class="info-grid">
+                <article class="info-card">
+                    <h3>Education</h3>
+                    <div class="timeline-item"><strong>M.Sc. Data Analytics</strong><p>Bharathiar University · 2025–2027</p></div>
+                    <div class="timeline-item"><strong>B.Sc. Computer Science with Data Analytics</strong><p>Sree Narayana Guru College, Bharathiar University · 2021–2024</p></div>
+                    <h3 class="cert-heading">Certification</h3>
+                    <div class="timeline-item"><strong>Data Analytics with Python</strong><p>NPTEL</p></div>
+                </article>
+                <article class="info-card">
+                    <h3>Technical toolkit</h3>
+                    <div class="skill-cloud">
+                        <span>Python</span><span>SQL</span><span>Pandas</span><span>Scikit-learn</span><span>PyTorch</span><span>Streamlit</span><span>Power BI</span><span>Excel</span><span>NLP</span><span>Transformers</span><span>Matplotlib</span><span>Seaborn</span>
+                    </div>
+                    <p class="soft-skills"><strong>Methods:</strong> Data cleaning, preprocessing, exploratory analysis, regression, decision trees, SVM, text classification and forecasting.</p>
+                </article>
             </div>
         </section>
 
-        <section id="about">
-            <div class="shell about-layout">
-                <h2>About me</h2>
+        <section class="screen" id="about" role="tabpanel" aria-labelledby="nav-about">
+            <div class="about-layout">
+                <div>
+                    <p class="eyebrow">A little about me</p>
+                    <h2 id="about-title" style="margin:0;font-size:clamp(42px,7vw,70px);line-height:1;letter-spacing:-.06em">Curious about data.<br><span style="color:var(--red)">Focused on useful work.</span></h2>
+                </div>
                 <div class="about-copy">
-                    <p><strong>Education</strong><br>M.Sc. Data Analytics — Bharathiar University (2025 to 2027).<br>B.Sc. Computer Science with Data Analytics — Sree Narayana Guru College, Bharathiar University (2021 to 2024).</p>
-                    <p>I enjoy turning datasets and real-world problems into clear, useful applications. My work spans forecasting systems, weather anomaly detection, NLP assistants and interactive data products.</p>
-                    <p><strong>Certification</strong><br>Data Analytics with Python — NPTEL.</p>
+                    <p>I’m Shanmugarajan S, a Data Analytics student based in Coimbatore, Tamil Nadu. My project work includes machine learning, NLP and deep learning.</p>
+                    <p>I enjoy exploring data, learning new tools and building practical applications—from traffic forecasting and weather anomaly detection to customer-review insights.</p>
+                    <p><strong>Outside the toolkit:</strong> teamwork, collaboration, problem solving, time management and a willingness to learn quickly.</p>
+                    <a class="button" href="resume.png" target="_blank" rel="noopener">Open my resume ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="screen contact-screen" id="contact" role="tabpanel" aria-labelledby="nav-contact">
+            <div class="contact-card">
+                <p class="eyebrow">Contact</p>
+                <h2 id="contact-title">Let’s connect.</h2>
+                <p>Interested in my projects or have an opportunity to discuss? Reach out through any of these links.</p>
+                <div class="contact-links">
+                    <a href="mailto:shanmugarajans02@gmail.com"><small>Email</small>shanmugarajans02@gmail.com</a>
+                    <a href="tel:+918344856937"><small>Phone</small>+91 83448 56937</a>
+                    <a href="https://www.linkedin.com/in/shanmugarajan-s-557b1731b/" target="_blank" rel="noopener"><small>LinkedIn</small>Connect with me ↗</a>
+                    <a href="https://github.com/shanmugarajan-s" target="_blank" rel="noopener"><small>GitHub</small>See all repositories ↗</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer>
-        <div class="shell">
-            <div class="footer-main">
-                <h2>Let’s build something useful.</h2>
-                <div class="actions">
-                    <a class="button primary" href="mailto:shanmugarajans02@gmail.com">Email me</a>
-                    <a class="button secondary" href="https://www.linkedin.com/in/shanmugarajan-s-557b1731b/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>© <span id="year"></span> Shanmugarajan S</span>
-                <span><a href="mailto:shanmugarajans02@gmail.com">shanmugarajans02@gmail.com</a> · <a href="tel:+918344856937">+91 83448 56937</a></span>
-                <span><a href="https://www.linkedin.com/in/shanmugarajan-s-557b1731b/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/shanmugarajan-s" target="_blank" rel="noopener">GitHub</a></span>
-            </div>
-        </div>
-    </footer>
+    <div class="screen-controls" aria-label="Page navigation">
+        <button id="page-prev" type="button" disabled>← Previous</button>
+        <span class="screen-count" id="screen-count" aria-live="polite">01 / 05</span>
+        <button class="next" id="page-next" type="button">Next →</button>
+    </div>
 
     <section class="chat-panel" id="portfolio-chat" aria-label="Portfolio assistant" aria-labelledby="chat-title" hidden>
-        <div class="chat-header">
-            <div>
-                <strong id="chat-title">Explore my portfolio</strong>
-                <span>A quick guide to my work and background</span>
-            </div>
-            <button class="chat-close" id="chat-close" type="button" aria-label="Close assistant">×</button>
-        </div>
-        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
-            <div class="chat-message">Hi! Ask me about my projects, skills, education, or how to contact me.</div>
-        </div>
-        <div class="chat-suggestions" aria-label="Suggested questions">
-            <button type="button" data-question="What projects have you built?">Projects</button>
-            <button type="button" data-question="What skills do you have?">Skills</button>
-            <button type="button" data-question="How can I contact you?">Contact</button>
-        </div>
-        <form class="chat-form" id="chat-form">
-            <label for="chat-input" hidden>Ask a question about Shanmugarajan</label>
-            <input id="chat-input" name="question" type="text" placeholder="Ask me something…" autocomplete="off" required>
-            <button type="submit">Send</button>
-        </form>
+        <div class="chat-heading"><div><strong id="chat-title">Explore my portfolio</strong><small>Ask about my work and background</small></div><button class="chat-close" id="chat-close" type="button" aria-label="Close assistant">×</button></div>
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"><div class="chat-message">Hi! Ask about my projects, skills, education or contact details.</div></div>
+        <div class="chat-suggestions" aria-label="Suggested questions"><button type="button" data-question="What projects have you built?">Projects</button><button type="button" data-question="What skills do you have?">Skills</button><button type="button" data-question="How can I contact you?">Contact</button></div>
+        <form class="chat-form" id="chat-form"><label for="chat-input" hidden>Ask about Shanmugarajan</label><input id="chat-input" name="question" type="text" placeholder="Ask me something…" autocomplete="off" required><button type="submit">Send</button></form>
     </section>
     <button class="chat-launcher" id="chat-launcher" type="button" aria-label="Open portfolio assistant" aria-expanded="false" aria-controls="portfolio-chat">✦</button>
 
     <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
+        const pageIds = ["home", "projects", "skills", "about", "contact"];
+        const pageNames = ["Intro", "Projects", "Skills", "About", "Contact"];
+        const screens = pageIds.map((id) => document.getElementById(id));
+        const pageButtons = [...document.querySelectorAll("[data-page-target]")];
+        let activePage = 0;
+
+        function showPage(pageIndex) {
+            activePage = Math.max(0, Math.min(pageIds.length - 1, pageIndex));
+            screens.forEach((screen, index) => screen.classList.toggle("active", index === activePage));
+            pageButtons.forEach((button) => {
+                const isCurrent = button.dataset.pageTarget === pageIds[activePage];
+                if (button.matches("nav button")) {
+                    button.setAttribute("aria-selected", String(isCurrent));
+                    button.tabIndex = isCurrent ? 0 : -1;
+                }
+            });
+                window.scrollTo(0, 0);
+            document.getElementById("screen-count").textContent = `${String(activePage + 1).padStart(2, "0")} / ${String(pageIds.length).padStart(2, "0")}`;
+            document.getElementById("page-prev").disabled = activePage === 0;
+            document.getElementById("page-next").disabled = activePage === pageIds.length - 1;
+            document.getElementById("page-next").textContent = activePage === pageIds.length - 1 ? "End" : `Next: ${pageNames[activePage + 1]} →`;
+            history.replaceState(null, "", `#${pageIds[activePage]}`);
+        }
+
+        pageButtons.forEach((button) => button.addEventListener("click", () => {
+            showPage(pageIds.indexOf(button.dataset.pageTarget));
+        }));
+        document.getElementById("page-prev").addEventListener("click", () => showPage(activePage - 1));
+        document.getElementById("page-next").addEventListener("click", () => showPage(activePage + 1));
+        document.addEventListener("keydown", (event) => {
+            if (event.altKey && event.key === "ArrowRight") showPage(activePage + 1);
+            if (event.altKey && event.key === "ArrowLeft") showPage(activePage - 1);
+            if (event.key === "Escape" && !document.getElementById("portfolio-chat").hidden) setChatOpen(false);
+        });
+        const startPage = pageIds.indexOf(location.hash.slice(1));
+        if (startPage > 0) showPage(startPage);
+
         const projectCards = [...document.querySelectorAll(".project-card")];
         const filterButtons = [...document.querySelectorAll(".filter-button")];
-        const projectCount = document.getElementById("project-count");
+        const pageSize = () => window.matchMedia("(max-width: 760px)").matches ? 2 : 4;
+        let selectedFilter = "all";
+        let projectPage = 0;
 
-        filterButtons.forEach((button) => {
-            button.addEventListener("click", () => {
-                const filter = button.dataset.filter;
-                let visibleCount = 0;
-
-                projectCards.forEach((card) => {
-                    const isVisible = filter === "all" || card.dataset.category === filter;
-                    card.hidden = !isVisible;
-                    if (isVisible) visibleCount += 1;
-                });
-
-                filterButtons.forEach((item) => {
-                    item.setAttribute("aria-pressed", String(item === button));
-                });
-                projectCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "project" : "projects"}`;
-            });
-        });
-
-        const themeToggle = document.getElementById("theme-toggle");
-        themeToggle.addEventListener("click", () => {
-            const isDark = document.documentElement.dataset.theme !== "dark";
-            document.documentElement.dataset.theme = isDark ? "dark" : "light";
-            themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} theme`);
-            themeToggle.title = `Switch to ${isDark ? "light" : "dark"} theme`;
-        });
+        function renderProjects() {
+            const filtered = projectCards.filter((card) => selectedFilter === "all" || card.dataset.category === selectedFilter);
+            const projectsPerPage = pageSize();
+            const pageCount = Math.max(1, Math.ceil(filtered.length / projectsPerPage));
+            projectPage = Math.min(projectPage, pageCount - 1);
+            const visible = new Set(filtered.slice(projectPage * projectsPerPage, (projectPage + 1) * projectsPerPage));
+            projectCards.forEach((card) => { card.hidden = !visible.has(card); });
+            const first = filtered.length ? projectPage * projectsPerPage + 1 : 0;
+            const last = Math.min((projectPage + 1) * projectsPerPage, filtered.length);
+            document.getElementById("project-status").textContent = `Showing projects ${first}–${last} of ${filtered.length}`;
+            document.getElementById("projects-prev").disabled = projectPage === 0;
+            document.getElementById("projects-next").disabled = projectPage >= pageCount - 1;
+        }
+        filterButtons.forEach((button) => button.addEventListener("click", () => {
+            selectedFilter = button.dataset.filter;
+            projectPage = 0;
+            filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+            renderProjects();
+        }));
+        document.getElementById("projects-prev").addEventListener("click", () => { projectPage -= 1; renderProjects(); });
+        document.getElementById("projects-next").addEventListener("click", () => { projectPage += 1; renderProjects(); });
+        renderProjects();
+        window.addEventListener("resize", renderProjects);
 
         const chatPanel = document.getElementById("portfolio-chat");
         const chatLauncher = document.getElementById("chat-launcher");
         const chatInput = document.getElementById("chat-input");
         const chatMessages = document.getElementById("chat-messages");
-
         function setChatOpen(isOpen) {
             chatPanel.hidden = !isOpen;
             chatPanel.dataset.open = String(isOpen);
@@ -846,59 +703,38 @@
             chatLauncher.setAttribute("aria-label", `${isOpen ? "Close" : "Open"} portfolio assistant`);
             if (isOpen) chatInput.focus();
         }
-
-        function addChatMessage(message, sender) {
+        function addMessage(message, sender) {
             const bubble = document.createElement("div");
             bubble.className = `chat-message${sender === "user" ? " user" : ""}`;
             bubble.textContent = message;
             chatMessages.append(bubble);
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
-
-        function answerPortfolioQuestion(question) {
+        function answerQuestion(question) {
             const text = question.toLowerCase();
-            if (/project|work|built|portfolio/.test(text)) {
-                return "My projects include a spatiotemporal traffic forecasting Transformer, SkyGuard weather anomaly detection, RailAssist, potato price prediction, a business review analyzer, a GDP dashboard, and a college enquiry chatbot. Use the project cards for live demos where available or source code.";
-            }
-            if (/skill|technology|tech stack|tools|know/.test(text)) {
-                return "I work with Python, SQL, Pandas, Scikit-learn, PyTorch, Streamlit, Power BI, Excel, NLP, machine learning, forecasting, and data visualization.";
-            }
-            if (/educat|degree|study|college|university/.test(text)) {
-                return "I’m studying for an M.Sc. in Data Analytics at Bharathiar University (2025–2027). I completed a B.Sc. in Computer Science with Data Analytics at Sree Narayana Guru College (2021–2024).";
-            }
-            if (/contact|email|phone|linkedin|hire|reach/.test(text)) {
-                return "You can email me at shanmugarajans02@gmail.com, call +91 83448 56937, or use the LinkedIn and GitHub links in the page footer.";
-            }
-            if (/resume|cv|certif/.test(text)) {
-                return "My resume is available from the Resume link in the top navigation. I also have an NPTEL certification in Data Analytics with Python.";
-            }
-            if (/about|who are you|yourself/.test(text)) {
-                return "I’m Shanmugarajan S, an M.Sc. Data Analytics student in Coimbatore, India. I enjoy applying data science and machine learning to useful projects.";
-            }
-            return "I can tell you about my projects, skills, education, resume, or contact details. Try asking about one of those.";
+            if (/project|work|built|portfolio/.test(text)) return "My projects include a traffic forecasting Transformer, SkyGuard weather anomaly detection, RailAssist, potato price prediction, a business review analyzer, a GDP dashboard and a college enquiry chatbot. Their live demos are linked when available; every card also links to source code.";
+            if (/skill|technology|tools|know/.test(text)) return "I work with Python, SQL, Pandas, Scikit-learn, PyTorch, Streamlit, Power BI, Excel, NLP, machine learning, forecasting and data visualization.";
+            if (/educat|degree|study|college|university/.test(text)) return "I’m studying for an M.Sc. in Data Analytics at Bharathiar University (2025–2027). I completed a B.Sc. in Computer Science with Data Analytics at Sree Narayana Guru College (2021–2024).";
+            if (/contact|email|phone|linkedin|hire|reach/.test(text)) return "Email me at shanmugarajans02@gmail.com, call +91 83448 56937, or use the LinkedIn and GitHub links on my Contact page.";
+            if (/resume|cv|certif/.test(text)) return "My resume is linked from the Intro and About pages. I have an NPTEL certification in Data Analytics with Python.";
+            if (/about|who are you|yourself/.test(text)) return "I’m Shanmugarajan S, a Data Analytics student based in Coimbatore, India. I enjoy applying data science and machine learning to practical projects.";
+            return "I can answer questions about my projects, skills, education, resume or contact details. Try asking about one of those.";
         }
-
-        function submitChatQuestion(question) {
-            const cleanedQuestion = question.trim();
-            if (!cleanedQuestion) return;
-            addChatMessage(cleanedQuestion, "user");
-            addChatMessage(answerPortfolioQuestion(cleanedQuestion), "assistant");
+        function ask(question) {
+            const cleaned = question.trim();
+            if (!cleaned) return;
+            addMessage(cleaned, "user");
+            addMessage(answerQuestion(cleaned), "assistant");
         }
-
         chatLauncher.addEventListener("click", () => setChatOpen(chatPanel.hidden));
-        document.getElementById("chat-close").addEventListener("click", () => {
-            setChatOpen(false);
-            chatLauncher.focus();
-        });
+        document.getElementById("chat-close").addEventListener("click", () => { setChatOpen(false); chatLauncher.focus(); });
         document.getElementById("chat-form").addEventListener("submit", (event) => {
             event.preventDefault();
-            submitChatQuestion(chatInput.value);
+            ask(chatInput.value);
             chatInput.value = "";
             chatInput.focus();
         });
-        document.querySelectorAll(".chat-suggestions button").forEach((button) => {
-            button.addEventListener("click", () => submitChatQuestion(button.dataset.question));
-        });
+        document.querySelectorAll(".chat-suggestions button").forEach((button) => button.addEventListener("click", () => ask(button.dataset.question)));
     </script>
 </body>
 </html>
