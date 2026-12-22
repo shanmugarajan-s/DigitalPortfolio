@@ -630,7 +630,6 @@
                 <p>Interested in my projects or have an opportunity to discuss? Reach out through any of these links.</p>
                 <div class="contact-links">
                     <a href="mailto:shanmugarajans02@gmail.com"><small>Email</small>shanmugarajans02@gmail.com</a>
-                    <a href="tel:+918344856937"><small>Phone</small>+91 83448 56937</a>
                     <a href="https://www.linkedin.com/in/shanmugarajan-s-557b1731b/" target="_blank" rel="noopener"><small>LinkedIn</small>Connect with me ↗</a>
                     <a href="https://github.com/shanmugarajan-s" target="_blank" rel="noopener"><small>GitHub</small>See all repositories ↗</a>
                 </div>
@@ -771,7 +770,8 @@
             if (/project|work|built|portfolio/.test(text)) return "My projects include a traffic forecasting Transformer, SkyGuard weather anomaly detection, RailAssist, potato price prediction, a business review analyzer, a GDP dashboard and a college enquiry chatbot. Their live demos are linked when available; every card also links to source code.";
             if (/skill|technology|tools|know/.test(text)) return "I work with Python, SQL, Pandas, Scikit-learn, PyTorch, Streamlit, Power BI, Excel, NLP, machine learning, forecasting and data visualization.";
             if (/educat|degree|study|college|university/.test(text)) return "I’m studying for an M.Sc. in Data Analytics at Bharathiar University (2025–2027). I completed a B.Sc. in Computer Science with Data Analytics at Sree Narayana Guru College (2021–2024).";
-            if (/contact|email|phone|linkedin|hire|reach/.test(text)) return "Email me at shanmugarajans02@gmail.com, call +91 83448 56937, or use the LinkedIn and GitHub links on my Contact page.";
+            if (/phone|mobile|number/.test(text)) return "I keep my phone number private. You can contact me by email at shanmugarajans02@gmail.com.";
+            if (/contact|email|linkedin|hire|reach/.test(text)) return "Email me at shanmugarajans02@gmail.com, or use the LinkedIn and GitHub links on my Contact page.";
             if (/resume|cv|certif/.test(text)) return "My resume is linked from the Intro and About pages. I have an NPTEL certification in Data Analytics with Python.";
             if (/about|who are you|yourself/.test(text)) return "I’m Shanmugarajan S, a Data Analytics student based in Coimbatore, India. I enjoy applying data science and machine learning to practical projects.";
             return "I can answer questions about my projects, skills, education, resume or contact details. Try asking about one of those.";
